@@ -24,6 +24,7 @@ Tap anywhere on the page to leave a kiss mark. The stickers in the hero can be d
 | Path | What it is |
 |---|---|
 | `index.html` | The latest site. |
+| `CONTEXT.md` | Project notes: the brief, brand facts, the menu and the to-do list. Public copy, with privately shared figures left out. |
 | `older-versions/v1-simple.html` | First flat version. Uses old prices. |
 | `older-versions/v2-first-3d.html` | First 3D version (Three.js). |
 | `older-versions/v3-sticker-redesign.html` | Sticker-style 3D redesign. |
