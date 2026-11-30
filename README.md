@@ -10,14 +10,16 @@ It loads three fonts from Google Fonts, so it looks best with an internet connec
 
 ## What is on the page
 
-- **Hero:** "love at first bite" in bouncing sticker letters, with a spinning bowl that swaps between all 8 bowls.
-- **Pick your trip:** choose one of the 8 bowls, each named after a place, and see its toppings, description and price.
-- **Sip the trip:** the 5 shakes. Tap a glass to take a sip.
-- **Which bowl are you?:** a 3-question quiz that ends with your bowl.
-- **The rest of the menu:** sandwiches, crunchy bites and sweets.
-- **Come say hi:** address, hours, a live open/closed line in India time, and links to Maps, Swiggy, Zomato and Instagram.
+- **Hero:** "love at first bite" in bouncing sticker letters, with a realistic 3D bowl seen from the side. Its toppings swap between all 8 bowls. An "order now" button and a live "open right now" line sit on the first screen.
+- **Pick your trip:** 8 scroll chapters, one per place, in one pinned screen. The words sit loosely on one side, the bowl on the other, and the price and the order button right under the bowl. The smoothie pours and the toppings land band by band, each ingredient label popping in as its topping lands. "stop 3 of 8, next" moves on without scrolling.
+- **The travelling bowl:** a polished coconut shell bowl that stays with you for the whole page. It parks beside the content where there is room and docks in the bottom corner where there is not. In the corner it is an order button with a "tap to order" tag.
+- **Sip the trip:** the 5 shakes pour in thick, like smoothies, every time you come back to them. Tap a glass to take a sip. Each shake has its own order button.
+- **Which bowl are you?:** a 3-question quiz. The answer replaces the questions, so the bowl, its name, its price and the buttons fit one phone screen. Once the bowl has built itself the order button switches on. "Share it with your bowl twin" opens WhatsApp with a message that names your bowl and links to Google Maps and the cafe's Instagram.
+- **First wah. then:** a yellow band. "Click here" reveals "mwah." and disappears. That click, and every click on "mwah." after it, pops lips emojis.
+- **The rest of the menu:** sandwiches, crunchy bites and sweets, marked "available in store".
+- **Come say hi:** address, hours, a live open/closed line in India time, and links to Maps, Swiggy, Zomato and Instagram. The bowl sits inside the card on a pink mat. Tap it for the next bowl.
 
-Tap anywhere on the page to leave a kiss mark. The stickers in the hero can be dragged around.
+Tap anywhere on the page to leave a kiss mark. The stickers in the hero can be dragged around, and the bowl can be dragged to spin it. The logo in the top bar takes you back to the top. Every order button opens the same chooser: Swiggy, Zomato or walking in, each with its listed price, plus whether the cafe is open right now. For a shake it offers walking in only. It closes with the ✕, "not now", or a tap outside.
 
 ## Files
 
@@ -25,6 +27,7 @@ Tap anywhere on the page to leave a kiss mark. The stickers in the hero can be d
 |---|---|
 | `index.html` | The latest site. |
 | `CONTEXT.md` | Project notes: the brief, brand facts, the menu and the to-do list. Public copy, with privately shared figures left out. |
+| `older-versions/v6-flat-stickers.html` | The pink sticker look with no 3D. Bowls are flat drawings seen from above. |
 | `older-versions/v1-simple.html` | First flat version. Uses old prices. |
 | `older-versions/v2-first-3d.html` | First 3D version (Three.js). |
 | `older-versions/v3-sticker-redesign.html` | Sticker-style 3D redesign. |
@@ -34,7 +37,8 @@ Tap anywhere on the page to leave a kiss mark. The stickers in the hero can be d
 
 ## Good to know
 
-- The bowls and shakes are drawings made in code, not photos of the food.
+- The bowls are 3D models made in code and the shakes are drawings. Neither is a photo of the food.
+- The 3D uses three.js (MIT licence), which sits inside `index.html` so the page stays one file of about 800 KB. If a browser cannot do 3D, the page shows flat drawings of the bowls instead.
 - Menu items and prices are from the cafe's in-store menu as the team saw it in 2026. Delivery apps charge more.
 - Opening hours are from the cafe's Instagram bio.
 - The name, menu and taglines belong to Smoochy Bowls. This project only uses them for a student assignment.

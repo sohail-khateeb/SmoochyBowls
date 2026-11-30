@@ -86,11 +86,12 @@ Hand this file to any teammate or AI assistant to pick up where we left off. Las
 
 ## 5. Website versions
 
-Every version carries a strip saying it is a concept website by a LIT School student team and not the official Smoochy Bowls site. Keep it unless the founders adopt the site. The site is not hosted as a live web page yet.
+The older versions carry a strip saying they are a concept website by a LIT School student team and not the official Smoochy Bowls site. On 1 December 2026 the team took that strip and the matching footer line off the latest version, and put the cafe's real logo in the top bar. The footer now reads "Created by Mukesh, Sohail, Moksha, Ganesh, Ananya". So nothing on the latest page says it is unofficial: get the founders' permission for the logo, and put a "concept site" line back, before it is hosted anywhere public. The site is not hosted as a live web page yet.
 
 | File in this repository | What it is |
 |---|---|
-| **`index.html`** | **Latest (v6).** No 3D. Pink sticker look with bowls drawn from above in code. Letters bounce in, the hero bowl spins and swaps flavours, fruit floats and follows the pointer, and tapping anywhere leaves a kiss mark. Has the bowl picker, tap-to-sip shakes, the quiz, the menu and the visit section. One self-contained file. |
+| **`index.html`** | **Latest (v7).** The pink sticker look with a remodelled 3D bowl that travels the whole page. The shell, smoothie, fruit, granola and dry fruits are modelled in code to look real (a dark polished coconut shell with pale fibre veins, a creamy swirled smoothie, halved strawberries and figs, half-moon chiku, pineapple wedges, oat-cluster granola). In "pick your trip" each of the 8 places is a scroll chapter inside one pinned screen: the name and details pop in as loose stickers, the smoothie pours, the toppings land, the view lifts to look down into the bowl, then the stickers pop out, the bowl empties and hops across, and the next place pops in. Elsewhere the bowl parks beside the content or docks in the corner. The shakes pour in thick like smoothies, every bowl, shake and quiz result has an order button that offers Swiggy or Zomato, and the quiz bowl builds itself. One self-contained file of about 800 KB, with three.js (MIT licence) inside it. |
+| `older-versions/v6-flat-stickers.html` | v6: the pink sticker look with no 3D. The bowls are flat drawings seen from above. |
 | `older-versions/v1-simple.html` | v1: a simple flat page with a departures-board bowl picker and a bowl-twin quiz. Uses old, wrong prices (₹199) and an old menu. |
 | `older-versions/v2-first-3d.html` | v2: first 3D version (Three.js). The bowl swaps toppings as you scroll. |
 | `older-versions/v3-sticker-redesign.html` | v3: sticker-style redesign. Smoothie pours in and toppings drop in as you scroll. |
@@ -99,23 +100,30 @@ Every version carries a strip saying it is a concept website by a LIT School stu
 | `older-versions/v5-vite-source/` | Source for v5. Run `npm install`, then `npm run dev` to preview or `npm run build`. |
 
 **Latest site, section by section**
-1. **Hero:** "love at first bite", a spinning bowl that cycles through all 8 bowls, and draggable stickers.
-2. **Pick your trip:** choose a bowl to see its toppings, one-liner, description and both prices (cafe and Swiggy). "smooch it" sends hearts.
-3. **Sip the trip:** the 5 shakes pour in. Tap a glass to sip it.
-4. **Which bowl are you?:** a 3-question quiz. The result bowl appears, and you can copy a message for your bowl twin.
-5. **The rest of the menu** on a gingham board.
-6. **Come say hi:** address, hours, a live open/closed line in India time, quiet hours, and links to Maps, Swiggy, Zomato, Instagram and email.
+1. **Hero:** "love at first bite", the 3D bowl seen from the side, and draggable stickers. Tap the bowl for the next bowl's toppings, drag it to spin. "Order now" and a live open/closed line are on the first screen, on phones too. The price sticker says "bowls from ₹198", because Bali is ₹248.
+2. **Pick your trip:** 8 scroll chapters, one per place, stacked in one pinned screen so the stickers of two places never show together. The words are spread out on one side (place name, a handwritten line, the description, flat ingredient labels), the bowl is on the other, and the lip-shaped price with the smooch and order buttons sits right under the bowl. The price and the order button pop in early, right after the name, so a bowl can be ordered for most of its chapter. Sizes follow the height of the screen, so short laptop screens and phones inside the Instagram app fit everything. The toppings cover the whole top of the bowl in bands, and each ingredient label pops in as its band lands. "stop 3 of 8, next" moves to the next place. The intro under the heading has a boarding-pass sticker (from your seat, to 8 places, fare from ₹198, bring a spoon), two loose stickers and a handwritten "scroll to take off"; none of them is a button. The jump chips under the heading, the "can't pick? take the quiz" link and the closing "8 bowls later" line were removed on 1 December 2026.
+3. **Sip the trip:** the 5 shakes pour in thick, like smoothies. Tap a glass to sip it. Each shake has an "order now" button, and an emptied glass makes it wave. Every glass, name, price and button sits on the same line as its neighbours, and nothing shifts when you sip. The glasses empty when the row leaves the screen and fill again every time you come back to it.
+4. **Which bowl are you?:** a 3-question quiz. A missing row is pointed out. The answer replaces the questions, so the bowl, its name, its prices and the buttons fit one phone screen; the bowl builds itself in 3D, then "order now" switches on. "Share it with your bowl twin" opens WhatsApp with a ready message in the team's own wording: "I got (bowl) at Smoochy Bowls. And I want to explore more and I want you to be my bowl twin in this expedition.", then the Google Maps link and the cafe's Instagram link.
+5. **First wah. then:** a yellow band. A "click here" button reveals "mwah." and then disappears; that click, and every later click on "mwah.", pops lips emojis around it. There is no sound (the kiss sound was removed on 1 December 2026). The band replaced "smoothies + smooches = Smoochy" and the three fact cards. "Pure veg, and honey only if you ask" moved to the pick-your-trip intro. The Kiss Day fact is no longer on the page.
+6. **The rest of the menu** on a gingham board, with an "available in store" badge under the heading.
+7. **Come say hi:** address, hours, a live open/closed line in India time, quiet hours, and links to Maps, Swiggy, Zomato, Instagram and email. The bowl sits inside the card on a round pink mat. Tap it for the next bowl.
+8. **Order buttons:** every order button is the same red and opens one chooser with three ways: Swiggy, Zomato, or walking in (opens Google Maps). A bowl shows both listed prices. For a shake the chooser shows only "walk in" with the cafe price: no Swiggy or Zomato button and no fine print, because we have not checked that the shakes are listed on the apps. The chooser also says whether the cafe is open right now, and closes with the ✕, "not now" or a tap outside.
+9. **The travelling bowl:** it never leaves the page. Between the hero, the chapters, the quiz and the visit card it flies to its next spot. In the other sections it sits small in the bottom corner with a "tap to order" tag, and a tap on it opens the chooser. A tap meant for a button underneath it goes to that button.
 
 **Design system**
 - Colours: lip pink `#FFCFDD`, bubblegum `#FF6FAE`, smooch `#E8196B`, cocoa `#3E1F14`, milk `#FFF8F3`, butter `#FFE27A`.
-- Fonts: Titan One for stickers, Gabarito for body text, Gochi Hand for handwritten notes. These load from Google Fonts, so offline they fall back to plain fonts.
+- Fonts: DynaPuff (puffy bubble letters) for stickers, Gabarito for body text, Gochi Hand for handwritten notes. These load from Google Fonts, so offline they fall back to plain fonts.
 - Style: white sticker letters with a cocoa outline, cards with thick borders and hard shadows, and lowercase casual copy.
 
 **Known limits**
-- The bowls and shakes are drawings made in code, not photos. The page says so.
-- There are no real photos yet. Add the team's own visit photos, because the brief needs original visuals. Don't use the brand's menu photos or logo without permission.
+- The bowls are 3D models made in code and the shakes are drawings. Neither is a photo. The page no longer says so (the note under the menu was removed on 1 December 2026).
+- There are no real photos yet. Add the team's own visit photos, because the brief needs original visuals. Don't use the brand's menu photos without permission. The logo is now in the top bar of the latest version (it stays on screen and takes you back to the top), so its permission needs sorting out before anything goes public.
 - The one-liners for each bowl were written for this project, apart from "main character energy only", which is the brand's.
-- The older 3D versions are heavy on the graphics chip, so older phones may run them slowly.
+- The 3D bowl is heavy on the graphics chip, so older phones may run it slowly. If a browser cannot do 3D, the page shows flat drawings of the bowls instead.
+- The popup and the quiz use plain button clicks, not form submits. Locked-down previews (a file preview inside an app, for example) block form submits, which used to leave the popup stuck open and the quiz dead. Such previews may still block links that open a new tab (Swiggy, Zomato, Maps, WhatsApp); a normal browser tab does not.
+- We tried a handwritten font for the body text and went back to the plain one (Gabarito). The big scribbled notes stay handwritten.
+- A dedicated pre-booking page is planned but not started.
+- Music for each place is wanted but skipped for now. Real songs are copyrighted, so it needs original loops or tracks with a licence that covers websites.
 
 ## 6. Open to-dos
 
