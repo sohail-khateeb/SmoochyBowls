@@ -1218,7 +1218,11 @@ document.addEventListener('DOMContentLoaded', () => {
   paintLive(); setInterval(paintLive, 60000);
 
   /* ---------- order: Swiggy, Zomato, or walk in. every order button on the page ends here ---------- */
-  const dlg = $('#order'), appAmt = $$('[data-app] small', dlg), cafeAmt = $('#order-walk small');
+  /* Zomato: on a phone its web address opens the District app, so phones and tablets get Zomato's own app link.
+     computers keep the web page, because the app link only shows them a "get the app" page */
+  const zomatoApp = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (zomatoApp) document.querySelectorAll('a[href*="zomato.com"]').forEach(a => { a.href = 'https://zomato.onelink.me/xqzv/uryckktf'; });
+  const dlg = $('#order'), appAmt =$$('[data-app] small', dlg), cafeAmt = $('#order-walk small');
   let openedAt = 0;
   /* what: the bowl or shake the button belongs to, if any. every price shown is one the menu gives:
      both prices for a bowl, only the cafe price for a shake (nobody has checked the shakes on the apps) */
