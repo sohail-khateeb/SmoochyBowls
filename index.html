@@ -408,11 +408,9 @@ main{overflow-x:clip}
 .sum .res{color:var(--bubble);rotate:-3deg;position:relative}
 .sum .res svg{position:absolute;left:calc(100% + .12em);top:.08em;width:.8em;height:auto;rotate:16deg}
 /* "first wah. then": "click here" reveals "mwah." and disappears. every click, on the button and then on "mwah.", pops lips around it */
-.sum .ask{--r:-3deg;font-size:clamp(1.15rem,2.3vw,1.7rem);padding:.8em 1.35em;-webkit-text-stroke:0;text-shadow:none;rotate:var(--r)}
-.js .reveal:not(.in) .ask{opacity:0}
-.js .reveal.in .ask{animation:popin .65s var(--boing) .65s both,wiggle 2.2s ease-in-out 2.4s infinite}
 .sum .mwah{font:inherit;line-height:inherit;background:none;border:0;padding:0;cursor:pointer}
-.sum .mwah[hidden],.sum .ask[hidden]{display:none}
+.sum .mwah{transition:filter .35s ease-out}
+.js .sum .mwah.veil{filter:blur(.2em)}          /* "mwah." starts out blurred. the first tap clears it */
 .sum .mwah.smack{animation:popin .5s var(--boing)}
 .sum .mwah.smack svg{animation:smack .7s var(--boing) 2}
 .sum .mwah:hover{color:var(--smooch)}
@@ -626,7 +624,7 @@ dialog.order[open]{animation:popin .45s var(--boing)}
 
   <section class="story" id="story">
     <div class="inner reveal">
-      <h2 class="sum stk"><span class="pop" style="--i:0">first</span> <span class="pop" style="--i:2">wah.</span> <span class="pop" style="--i:5">then</span> <button class="res mwah" type="button" id="wah-mwah" hidden aria-label="mwah. Tap for more kisses">mwah.<svg viewBox="0 0 120 64" aria-hidden="true"><path d="M3 30C18 10 40 0 60 13C80 0 102 10 117 30C102 54 80 63 60 63C40 63 18 54 3 30Z" fill="#E8196B" stroke="#3E1F14" stroke-width="5" stroke-linejoin="round"/><path d="M16 30C40 38 80 38 104 30" fill="none" stroke="#3E1F14" stroke-width="4" stroke-linecap="round"/></svg></button> <button class="btn kiss ask" type="button" id="wah-go">click here</button></h2>
+      <h2 class="sum stk"><span class="pop" style="--i:0">first</span> <span class="pop" style="--i:2">wah.</span> <span class="pop" style="--i:5">then</span> <button class="res mwah veil" type="button" id="wah-mwah" aria-label="A blurred word. Tap to reveal it">mwah.<svg viewBox="0 0 120 64" aria-hidden="true"><path d="M3 30C18 10 40 0 60 13C80 0 102 10 117 30C102 54 80 63 60 63C40 63 18 54 3 30Z" fill="#E8196B" stroke="#3E1F14" stroke-width="5" stroke-linejoin="round"/><path d="M16 30C40 38 80 38 104 30" fill="none" stroke="#3E1F14" stroke-width="4" stroke-linecap="round"/></svg></button></h2>
       <div class="actions pop" style="--i:10">
         <a class="btn hot" href="#visit" data-order>order now</a>
       </div>
@@ -1169,18 +1167,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ready) { $('#quiz-status').textContent = ''; if (!quizGo.classList.contains('kiss')) nudge(quizGo); }
     quizGo.classList.toggle('kiss', ready);
   });
-  /* ---------- first wah. then [click here] -> mwah. no sound: every click pops lips around what was clicked ---------- */
+  /* ---------- first wah. then a blurred "mwah." the first tap clears the blur. no sound: every tap pops lips around the word ---------- */
   {
-    const wahGo = $('#wah-go'), wahM = $('#wah-mwah');
+    const wahM = $('#wah-mwah');
     const doMwah = e => {
-      const first = wahM.hidden;
-      wahGo.hidden = true; wahM.hidden = false;                // once "mwah." is out, the button is gone for good
+      const first = wahM.classList.contains('veil');
+      if (first) { wahM.classList.remove('veil'); wahM.setAttribute('aria-label', 'mwah. Tap for more kisses'); }   // the first tap clears the blur for good
       if (!calm) { wahM.classList.remove('smack'); void wahM.offsetWidth; wahM.classList.add('smack'); }
       lips(wahM.getBoundingClientRect(), first ? 10 : 7);
       bump();
-      if (first) wahM.focus({ preventScroll: true });          // keyboard users stay on the thing they just revealed
     };
-    wahGo.addEventListener('click', doMwah); wahM.addEventListener('click', doMwah);
+    wahM.addEventListener('click', doMwah);
   }
 
   $('#retry').addEventListener('click', () => {

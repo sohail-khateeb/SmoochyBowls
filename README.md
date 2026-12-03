@@ -15,7 +15,7 @@ It loads three fonts from Google Fonts, so it looks best with an internet connec
 - **The travelling bowl:** a polished coconut shell bowl that stays with you for the whole page. It parks beside the content where there is room and docks in the bottom corner where there is not. In the corner it is an order button with a "tap to order" tag.
 - **Sip the trip:** the 5 shakes pour in thick, like smoothies, every time you come back to them. Tap a glass to take a sip. Each shake has its own order button.
 - **Which bowl are you?:** a 3-question quiz. The answer replaces the questions, so the bowl, its name, its price and the buttons fit one phone screen. Once the bowl has built itself the order button switches on. "Share it with your bowl twin" opens WhatsApp with a message that names your bowl and links to Google Maps and the cafe's Instagram.
-- **First wah. then:** a yellow band. "Click here" reveals "mwah." and disappears. That click, and every click on "mwah." after it, pops lips emojis.
+- **First wah. then:** a yellow band. "mwah." starts out blurred. The first tap clears the blur, and that tap and every tap after it pops lips emojis.
 - **The rest of the menu:** sandwiches, crunchy bites and sweets, marked "available in store".
 - **Come say hi:** address, hours, a live open/closed line in India time, and links to Maps, Swiggy, Zomato and Instagram. The bowl sits inside the card on a pink mat. Tap it for the next bowl.
 
