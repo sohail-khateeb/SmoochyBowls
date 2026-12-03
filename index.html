@@ -133,7 +133,7 @@ main{overflow-x:clip}
 #grip[hidden],.no3d #stage,.no3d #grip,.no3d .docktag{display:none}
 /* when the bowl is docked in the corner a small tag says what a tap does there */
 .docktag{--d:clamp(92px,13vw,150px);position:fixed;right:calc(var(--d)*.16);bottom:calc(var(--d)*.74);z-index:17;pointer-events:none;font-size:1.12rem;line-height:1;white-space:nowrap;background:var(--butter);border:3px solid var(--cocoa);border-radius:999px;box-shadow:3px 3px 0 var(--cocoa);padding:.14rem .7rem .22rem;rotate:-5deg;opacity:0;scale:.5;transition:opacity .2s,scale .4s var(--boing)}
-.docked .docktag{opacity:1;scale:1}
+.docked .docktag{opacity:1;scale:1;pointer-events:auto;cursor:pointer}
 .hero-bowl{position:relative;width:min(100%,33rem);aspect-ratio:1/.84;margin:0 auto}
 .hero-bowl .float{z-index:17}
 /* flat drawing of a bowl, only shown when the browser cannot do 3D */
@@ -1869,10 +1869,7 @@ document.addEventListener('DOMContentLoaded', () => {
     grip.addEventListener('pointerup', letGo); grip.addEventListener('pointercancel', letGo);
     grip.addEventListener('click', e => {
       if (wasDrag) return;
-      if (on === 'dock' && e.detail) {                                                  // in the corner the bowl floats over the page: a tap meant for a button underneath goes to that button
-        const hit = document.elementsFromPoint(e.clientX, e.clientY).find(el => el !== grip && el.closest('a,button,label,input'));
-        if (hit) { hit.closest('a,button,label,input').click(); return; }
-      }
+      /* in the corner the bowl always wins the tap, even over a shake or a button underneath */
       onTap(on, e.clientX || pos.x, e.clientY || pos.y);
     });
     requestAnimationFrame(tick);
@@ -1886,6 +1883,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (where === 'dock') { if (!openOrder(BOWLS[fav].place)) { hearts(x, y, 8); bump(); } }   // in the corner a tap orders the bowl it is showing
     else { hearts(x, y, 8); bump(); }
   });
+  $('.docktag').addEventListener('click', () => openOrder(BOWLS[fav].place));          // the "tap to order" tag orders too, whatever sits under it
   /* on the visit card the bowl turns with your pointer anywhere over the card */
   if (stage && !calm) $('#visit-card').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') stage.kick(clamp(e.movementX, -30, 30) * .0009); });
   if (!stage) {
