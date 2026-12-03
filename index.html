@@ -259,19 +259,20 @@ main{overflow-x:clip}
 .bits{list-style:none;display:flex;flex-wrap:wrap;gap:.8rem .85rem;max-width:30rem;margin-left:clamp(.2rem,4%,1.8rem)}
 .stop.flip .bits{justify-content:flex-end;margin-left:0;margin-right:clamp(.2rem,4%,1.8rem)}
 /* the ingredient stickers are labels, not buttons: flat, with hand-cut corners. on this page a hard shadow means "you can press this" */
-.bits li{font-weight:700;font-size:1rem;line-height:1.25;padding:.32rem .8rem .3rem;border:2.5px solid var(--cocoa);border-radius:1.1rem .55rem 1rem .6rem;background:var(--milk);--r:-3deg}
+.bits li{font-weight:800;font-size:1.14rem;line-height:1.25;padding:.36rem .9rem .34rem;border:3px solid var(--cocoa);border-radius:1.1rem .55rem 1rem .6rem;background:var(--milk);--r:-3deg}
 .bits li:nth-child(2n){background:var(--butter);--r:2.5deg;translate:0 .3rem}
 .bits li:nth-child(3n){background:var(--bubble);--r:-1.5deg;translate:0 -.15rem}
 /* the price and the buttons sit right under the bowl, like a price tag under a plate. the price itself opens the order chooser too */
 .buy{grid-area:buy;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem 1.4rem}
 .pay{display:flex;align-items:center;gap:.8rem;--r:0deg;text-decoration:none;border-radius:999px}
-.lips{width:min(7.6rem,9vw,16vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
+.lips{width:min(9.4rem,11vw,19vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
 .pay:hover .lips{rotate:4deg;scale:1.08}
 .pay:active .lips{scale:.94}
-.lips text{font:700 21px var(--display);fill:var(--milk);paint-order:stroke;stroke:var(--cocoa);stroke-width:3.5px}
-.pay p{font-weight:700;font-size:.9rem;line-height:1.25;text-align:left}
+.lips text{font:700 25px var(--display);fill:var(--milk);paint-order:stroke;stroke:var(--cocoa);stroke-width:3.5px}
+.pay p{font-weight:700;font-size:1.02rem;line-height:1.25;text-align:left}
+.pay p b{font-weight:800;font-size:1.18em}          /* the cafe price is the one to notice, the app price sits under it */
 .stop .actions{margin-top:0;gap:.7rem}
-.stop .btn{padding:.74rem 1.15rem;font-size:.98rem}
+.stop .btn{padding:.82rem 1.35rem;font-size:1.1rem}
 .note{position:absolute;font:400 1.5rem/1.1 var(--hand);max-width:14ch;pointer-events:none}
 .note svg{width:66px;height:52px;margin-top:.2rem}
 .stop .note{top:5.4rem;right:4%;--r:5deg;text-align:right}
@@ -294,15 +295,15 @@ main{overflow-x:clip}
   .vibe,.stop.flip .vibe{font-size:min(1.4rem,3.6vh);margin:0;max-width:none}
   .what{font-size:1rem;line-height:1.3;max-width:34ch}
   .bits,.stop.flip .bits{justify-content:center;gap:.5rem .55rem;margin:0;max-width:none}
-  .bits li{font-size:.9rem;padding:.2rem .62rem .18rem;border-width:2px}
+  .bits li{font-size:1rem;padding:.22rem .68rem .2rem;border-width:2.5px}
   .bits li:nth-child(2n){translate:0 .2rem}
   .bits li:nth-child(3n){translate:0 -.1rem}
   .buy{gap:.45rem .7rem}
   .pay{gap:.5rem}
-  .lips{width:min(5rem,11vh)}
-  .pay p{font-size:.8rem}
+  .lips{width:min(6.3rem,12.5vh)}
+  .pay p{font-size:.92rem}
   .stop .actions{gap:.5rem}
-  .stop .btn{padding:.62rem 1rem;font-size:.92rem}
+  .stop .btn{padding:.68rem 1.1rem;font-size:1.02rem}
   .stop .note{display:none}
 }
 /* a short phone screen, such as a page opened inside the Instagram app: the stickers already say what is in the bowl, so the sentence goes */
@@ -360,25 +361,23 @@ main{overflow-x:clip}
 .quiz-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem clamp(1.5rem,4vw,4rem);align-items:center}
 .quizcard{padding:clamp(1.3rem,3vw,2rem)}
 .quizcard h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.06;rotate:-2deg;display:inline-block;margin-bottom:.7rem}
-.quizcard fieldset{border:0;margin-top:1.15rem}
-.quizcard legend{font-weight:800;margin-bottom:.5rem}
-.quizcard fieldset.miss legend{color:var(--smooch)}
-.quizcard fieldset.miss legend::after{content:"pick one";margin-left:.6rem;font:400 1.2rem/1 var(--hand)}
-.opts{display:flex;flex-wrap:wrap;gap:.65rem}
-.opts label{cursor:pointer}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-/* every answer looks raised and presses in. the picked one flips to cocoa, so it cannot be missed */
-.opts span{display:inline-block;padding:.5rem .95rem;border:3px solid var(--cocoa);border-radius:999px;font-weight:700;font-size:.97rem;background:var(--milk);box-shadow:3px 3px 0 var(--cocoa);transition:rotate .25s var(--boing),translate .1s,background-color .15s,color .15s,box-shadow .15s}
-.opts label:hover span{rotate:-3deg;background:var(--lip)}
-.opts label:active span{translate:2px 2px;box-shadow:1px 1px 0 var(--cocoa)}
-.opts input:checked+span{background:var(--cocoa);color:var(--milk);box-shadow:3px 3px 0 var(--bubble);rotate:-2deg}
-.opts input:focus-visible+span{outline:3px solid var(--smooch);outline-offset:3px}
+.board{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;margin-top:1.1rem}
+.board .lbl{font-size:1.35rem;line-height:1;color:var(--smooch);rotate:-2deg;margin-left:.5rem}
+/* the board: place names flick past in it while the spin runs, like the slot of a fruit machine */
+.reel{display:block;width:100%;background:var(--cocoa);color:var(--butter);border-radius:18px;padding:.55rem 1rem;font:700 clamp(1.7rem,4.2vw,2.6rem)/1.15 var(--display);text-align:center;white-space:nowrap;overflow:hidden}
+.reel.tick{animation:reeltick .12s ease-out}
+@keyframes reeltick{from{transform:translateY(-30%);opacity:.35}}
+.spinbox .actions{margin-top:1.1rem}
+.spinbox .btn{font-size:1.2rem;padding:.95rem 2rem}
+.spinbox .btn:disabled{opacity:.65;cursor:default;animation:none}
 .status-line{font-size:.92rem;font-weight:700;margin-top:.7rem;min-height:1.3em}
 .twin{position:relative;width:min(100%,24rem);aspect-ratio:1;margin:0 auto}
+html:not(.no3d) .twin .q{display:none}          /* with the 3D bowl sitting in this box there is no need for the question mark */
 .twin .q{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(8rem,22vw,15rem);animation:floaty 3s ease-in-out infinite}
 .result{margin-top:1.2rem;padding:1rem 1.15rem;border-radius:20px;background:var(--cocoa);color:var(--milk)}
 .result[hidden]{display:none}
 .result .big{font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--bubble);line-height:1.1}
+.result .big small{display:block;font:400 1.3rem/1 var(--hand);color:var(--butter);margin-bottom:.1rem}
 #r-price{font-size:.95rem;font-weight:600;color:var(--butter);margin-top:.4rem}
 .result .actions{flex-direction:column;align-items:stretch;margin-top:.9rem}
 /* on the dark result box a cocoa shadow would vanish, so these buttons get light ones and still look raised */
@@ -394,8 +393,8 @@ main{overflow-x:clip}
 #r-order.soon{pointer-events:none;background:none;color:var(--milk);border-style:dashed;border-color:rgba(255,248,243,.55);box-shadow:none}
 .again{display:block;margin:.35rem auto 0;padding:.7rem 1rem;background:none;border:0;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 .result .again:hover{color:var(--butter)}
-/* once the quiz has its answer the questions fold away, so the bowl, its name and the buttons share one screen */
-.quizcard.done h2,.quizcard.done>p,.quizcard.done form{display:none}
+/* once the spin has landed the board folds away, so the bowl, its name and the buttons share one screen */
+.quizcard.done h2,.quizcard.done>p,.quizcard.done .spinbox{display:none}
 .quizcard.done .result{margin-top:0}
 .twin,.quizcard{scroll-margin-top:5.5rem}
 .result .status-line{margin-top:.55rem;min-height:0}
@@ -508,7 +507,7 @@ dialog.order[open]{animation:popin .45s var(--boing)}
   <nav aria-label="Main">
     <a href="#bowls">bowls</a>
     <a href="#shakes">shakes</a>
-    <a href="#quiz">quiz</a>
+    <a href="#quiz">spin</a>
     <a href="#menu">menu</a>
     <span class="count" id="count" title="Smooches you have left on this page">♥ <span id="count-n">0</span></span>
     <a class="go" href="#visit" data-order>order now</a>
@@ -582,28 +581,12 @@ dialog.order[open]{animation:popin .45s var(--boing)}
   <section class="quiz" id="quiz">
     <div class="inner quiz-grid">
       <div class="quizcard card">
-        <h2 class="stk pink">which bowl are you?</h2>
-        <p>3 picks. no wrong answers. (ok maybe one.)</p>
-        <form id="quizform">
-          <fieldset><legend>your ideal day off</legend><div class="opts">
-            <label><input type="radio" name="q1" value="beach"><span>beach, no plans</span></label>
-            <label><input type="radio" name="q1" value="city"><span>new city, new fit</span></label>
-            <label><input type="radio" name="q1" value="cosy"><span>blanket + a movie</span></label>
-          </div></fieldset>
-          <fieldset><legend>pick a fruit, fast</legend><div class="opts">
-            <label><input type="radio" name="q2" value="mango"><span>mango</span></label>
-            <label><input type="radio" name="q2" value="berry"><span>strawberry</span></label>
-            <label><input type="radio" name="q2" value="jamun"><span>jamun</span></label>
-            <label><input type="radio" name="q2" value="dragon"><span>dragon fruit</span></label>
-          </div></fieldset>
-          <fieldset><legend>the group chat calls you</legend><div class="opts">
-            <label><input type="radio" name="q3" value="sunny"><span>the sunny one</span></label>
-            <label><input type="radio" name="q3" value="main"><span>main character</span></label>
-            <label><input type="radio" name="q3" value="soft"><span>soft but chaotic</span></label>
-          </div></fieldset>
-          <div class="actions"><button class="btn" type="button" id="quiz-go">make my bowl</button></div>
-          <p class="status-line" id="quiz-status" role="status"></p>
-        </form>
+        <h2 class="stk pink">spin the trip</h2>
+        <p>One spin, 8 places. Wherever it lands is your bowl.</p>
+        <div class="spinbox" id="spinbox">
+          <p class="board" aria-hidden="true"><span class="lbl hand">next stop</span><span class="reel" id="reel">? ? ?</span></p>
+          <div class="actions"><button class="btn kiss" type="button" id="spin-go">spin it</button></div>
+        </div>
         <div class="result" id="result" hidden>
           <p class="big" id="r-name" tabindex="-1"></p>
           <p id="r-why"></p>
@@ -613,7 +596,7 @@ dialog.order[open]{animation:popin .45s var(--boing)}
             <a class="btn light" id="share" href="https://wa.me/" target="_blank" rel="noopener">share it with your bowl twin</a>
           </div>
           <p class="status-line">Opens WhatsApp with the message ready.</p>
-          <button class="again" type="button" id="retry">try again</button>
+          <button class="again" type="button" id="retry">spin again</button>
         </div>
       </div>
       <div class="twin" id="twin" aria-hidden="true"><span class="q stk pink">?</span></div>
@@ -967,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="spot" aria-hidden="true"><span class="flat"></span></div>
         <div class="buy">
-          <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe, ₹${b.app} on the apps. Order ${b.place}">${lipSVG(b.price)}<p>at the cafe<br>₹${b.app} on the apps</p></a>
+          <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe, ₹${b.app} on the apps. Order ${b.place}">${lipSVG(b.price)}<p><b>at the cafe</b><br>₹${b.app} on the apps</p></a>
           <div class="actions" data-at=".15"><button class="btn light" type="button" data-smooch="${n}">smooch it ♥</button><a class="btn hot" href="#visit" data-order="${b.place}" aria-label="Order ${b.place} now">order now</a></div>
         </div>
         <p class="note" data-at=".62" aria-hidden="true">${b.note}${ARROW}</p>
@@ -1105,39 +1088,45 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sips[k] === LEVELS.length - 1) nudge(b.nextElementSibling);   // glass empty: its order button waves
   }));
 
-  /* ---------- quiz ---------- */
-  const SCORE = {
-    beach: [2, 2, 0, 0, 0, 0, 1, 0], city: [0, 0, 2, 1, 0, 1, 0, 0], cosy: [0, 0, 0, 0, 2, 0, 0, 2],
-    mango: [4, 2, 0, 0, 0, 0, 0, 0], berry: [0, 0, 4, 0, 0, 0, 0, 0], jamun: [0, 0, 0, 4, 0, 0, 0, 0], dragon: [0, 0, 0, 0, 0, 4, 0, 0],
-    sunny: [1, 1, 0, 0, 0, 0, 2, 0], main: [0, 0, 1, 0, 0, 2, 0, 0], soft: [0, 0, 0, 1, 2, 0, 0, 3],
-  };
-  const form = $('#quizform'), result = $('#result'), twin = $('#twin'), card = $('.quizcard');
+  /* ---------- spin the trip: one tap. the board and the bowl run through the 8 places, slow down and land on one ---------- */
+  const result = $('#result'), twin = $('#twin'), card = $('.quizcard'), reel = $('#reel'), spinGo = $('#spin-go');
   const rOrder = $('#r-order');
   const MAPS = 'https://www.google.com/maps/place/Smoochy+Bowls/data=!4m2!3m1!1s0x3bae1584e5551cc9:0xd6cb2031e627d881', INSTA = 'https://www.instagram.com/smoochybowls/';
-  let got = -1, quizT0 = 0, orderT = 0;            // got: the bowl the quiz picked, -1 until it has
-  /* the button is a plain button with a click handler, not a submit button: previews that block form submits never fire "submit",
-     so the quiz used to do nothing there. the submit listener below only catches Enter, where the browser allows it */
-  function makeBowl() {
-    const d = new FormData(form), picks = ['q1', 'q2', 'q3'].map(q => d.get(q));
-    if (picks.includes(null)) {                        // say which rows are missing and bring the first one into view
-      const miss = rowsLeft();
-      $$('fieldset', form).forEach(fs => fs.classList.toggle('miss', miss.includes(fs)));
-      $('#quiz-status').textContent = miss.length === 1 ? 'one row still needs a pick ♥' : `${miss.length} rows still need a pick ♥`;
-      miss[0].scrollIntoView({ block: 'nearest' });
-      return;
-    }
-    $('#quiz-status').textContent = '';
-    const tot = BOWLS.map((_, n) => picks.reduce((s, p) => s + SCORE[p][n], 0));
-    got = tot.indexOf(Math.max(...tot));
+  /* got: the bowl the spin landed on, -1 until it has. spinShow: the bowl flashing by while the spin runs, -1 when it is not running */
+  let got = -1, quizT0 = 0, orderT = 0, spinShow = -1, lastGot = -1;
+  function spin() {
+    if (spinShow >= 0) return;                         // already spinning
+    let pick = Math.floor(Math.random() * N);
+    if (pick === lastGot) pick = (pick + 1) % N;       // a second spin never lands on the same place twice in a row
+    if (calm) { land(pick); return; }                  // reduced motion: no flicker, straight to the answer
+    spinGo.disabled = true; spinGo.textContent = 'spinning…';
+    if (stage) twin.innerHTML = '<span class="flat"></span>';     // the 3D bowl takes over this box
+    twin.scrollIntoView({ block: 'nearest' });         // on a phone the bowl's box sits above the card: bring it on screen
+    const steps = N + 6;
+    let s = 0, wait = 70;
+    const tick = () => {                               // each tick shows the next place, and each tick is a little slower than the last
+      spinShow = ((pick - (steps - 1 - s)) % N + N) % N;
+      reel.textContent = BOWLS[spinShow].place;
+      reel.classList.remove('tick'); void reel.offsetWidth; reel.classList.add('tick');
+      if (stage) stage.kick(.22);
+      if (++s < steps) { wait *= 1.12; setTimeout(tick, wait); }
+      else setTimeout(() => land(pick), 550);
+    };
+    tick();
+  }
+  function land(pick) {
+    spinShow = -1; got = lastGot = pick;
     quizT0 = performance.now();
+    spinGo.disabled = false; spinGo.textContent = 'spin it';
     const b = BOWLS[got];
+    reel.textContent = b.place; reel.classList.remove('tick');
     twin.innerHTML = '<span class="flat"></span>';     // the 3D bowl builds itself over this box
     if (!stage) drawFlat($('.flat', twin), got);
-    $('#r-name').textContent = `you're ${b.place}`;
+    $('#r-name').innerHTML = `<small>next stop</small>${b.place}`;        // place names come from the page's own list, never from a visitor
     $('#r-why').textContent = `${b.nick}. ${b.vibe}`;
     $('#r-price').textContent = `${b.desc} ₹${b.price} at the cafe, ₹${b.app} on the apps.`;
     result.hidden = false;
-    card.classList.add('done'); $('#quiz').classList.add('done');   // the questions fold away, so the bowl, its name and the buttons share one screen
+    card.classList.add('done'); $('#quiz').classList.add('done');   // the board folds away, so the bowl, its name and the buttons share one screen
     /* the share button opens WhatsApp with the message already written: the bowl, where the cafe is, and its Instagram */
     $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I got ${b.place} at Smoochy Bowls. And I want to explore more and I want you to be my bowl twin in this expedition.\n\nSo let's go to: ${MAPS}\n\nIG: ${INSTA}`);
     /* the order button holds its place as "making your bowl…" and turns into "order now" once the bowl has finished building,
@@ -1146,7 +1135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     orderReady(false);
     clearTimeout(orderT);
     orderT = setTimeout(() => orderReady(true), stage && !calm ? 4500 : 0);
-    twin.scrollIntoView({ block: 'nearest' });         // on a phone the bowl's box sits above the card: bring it back on screen
+    twin.scrollIntoView({ block: 'nearest' });
     $('#r-name').focus({ preventScroll: true });
     setTimeout(() => { const r = twin.getBoundingClientRect(); hearts(r.left + r.width / 2, r.top + r.height / 2, 14); }, calm ? 0 : 450);
     bump();
@@ -1157,16 +1146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yes) { rOrder.removeAttribute('aria-disabled'); rOrder.setAttribute('aria-label', `Order ${rOrder.dataset.order} now`); }
     else { rOrder.setAttribute('aria-disabled', 'true'); rOrder.removeAttribute('aria-label'); }
   }
-  const quizGo = $('#quiz-go'), rowsLeft = () => $$('fieldset', form).filter(fs => !$('input:checked', fs));
-  quizGo.addEventListener('click', makeBowl);
-  form.addEventListener('submit', e => { e.preventDefault(); makeBowl(); });
-  /* each pick clears its row's reminder. when all three rows are answered the button turns pink and waves */
-  form.addEventListener('change', e => {
-    const fs = e.target.closest('fieldset'), ready = !rowsLeft().length;
-    if (fs) fs.classList.remove('miss');
-    if (ready) { $('#quiz-status').textContent = ''; if (!quizGo.classList.contains('kiss')) nudge(quizGo); }
-    quizGo.classList.toggle('kiss', ready);
-  });
+  spinGo.addEventListener('click', spin);
   /* ---------- first wah. then a blurred "mwah." the first tap clears the blur. no sound: every tap pops lips around the word ---------- */
   {
     const wahM = $('#wah-mwah');
@@ -1180,12 +1160,12 @@ document.addEventListener('DOMContentLoaded', () => {
     wahM.addEventListener('click', doMwah);
   }
 
-  $('#retry').addEventListener('click', () => {
-    form.reset(); result.hidden = true; card.classList.remove('done'); $('#quiz').classList.remove('done'); got = -1; clearTimeout(orderT);
-    quizGo.classList.remove('kiss', 'nudge'); $$('fieldset.miss', form).forEach(fs => fs.classList.remove('miss'));
-    twin.innerHTML = '<span class="q stk pink">?</span>';
+  $('#retry').addEventListener('click', () => {         // "spin again": back to the board, and off it goes
+    result.hidden = true; card.classList.remove('done'); $('#quiz').classList.remove('done'); got = -1; clearTimeout(orderT);
+    twin.innerHTML = '<span class="q stk pink">?</span>'; reel.textContent = '? ? ?';
     card.scrollIntoView({ block: 'nearest' });
-    $('input', form).focus({ preventScroll: true });
+    spinGo.focus({ preventScroll: true });
+    spin();
   });
 
 
@@ -1251,7 +1231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const a = e.target.closest('[data-order]');
     if (!a || !dlg.showModal) return;    // very old browser: the link just goes to the visit section, which has both
     e.preventDefault();
-    if (a.getAttribute('aria-disabled') === 'true') return;       // the quiz's order button while its bowl is still building
+    if (a.getAttribute('aria-disabled') === 'true') return;       // the spin's order button while its bowl is still building
     let what = a.dataset.order;
     if (!what && a.classList.contains('go')) {                   // the menu bar's button orders whatever is on screen
       const g = trip(), r = result.getBoundingClientRect();
@@ -1296,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* outside the chapters: stay on the spot we are on while it is on screen, move only to one whose middle is on screen and nearer the middle */
     const cands = [];
     const offer = (k, el) => { const b = el.getBoundingClientRect(); if (b.width && b.bottom > 0 && b.top < vh) cands.push({ k, b, c: b.top + b.height / 2 }); };
-    offer('hero', heroBox); offer('intro', spotIntro); if (got >= 0) offer('quiz', twin); offer('visit', spotVisit);
+    offer('hero', heroBox); offer('intro', spotIntro); offer('quiz', twin); offer('visit', spotVisit);
     let best = cands.find(c => c.k === anchor) || null;
     for (const c of cands) if (!best || (c.c > 0 && c.c < vh && Math.abs(c.c - mid) < Math.abs(best.c - mid))) best = c;
     anchor = best ? best.k : 'dock';
@@ -1306,6 +1286,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return { key: anchor, r: best.b, fit: .47, fy: .57, i: fav, p: .7, keep: true, e: E0, label: `${BOWLS[fav].place} bowl, a 3D model. Tap for the next bowl, drag to spin` };
     }
     if (anchor === 'quiz') {
+      if (spinShow >= 0) return { key: anchor, r: best.b, fit: .44, fy: .5, i: spinShow, p: .7, snap: true, keep: true, e: E0, label: 'The bowl is spinning through the places' };   // mid-spin: finished bowls flash by
+      if (got < 0) return { key: anchor, r: best.b, fit: .44, fy: .5, i: fav, p: .7, keep: true, e: E0, label: 'Spin the trip. Tap the bowl to spin' };   // before a spin: the bowl waits here
       const q = calm ? .76 : Math.min(.76, (now - quizT0) / 4400 * .76);
       if (q > .5) fav = got;
       return { key: anchor, r: best.b, fit: .44, fy: .5, i: got, p: buildAt(q), keep: false, e: E0 + (E1 - E0) * lookDown(q), label: `Your bowl, ${BOWLS[got].place}. Drag to spin` };
@@ -1788,7 +1770,7 @@ document.addEventListener('DOMContentLoaded', () => {
        one off (toppings only if the new one keeps the smoothie, otherwise it drains too), then builds the new one */
     const cur = { i: 0, p: calm ? .7 : .22, lift: 0 };
     function steer(w, dt) {
-      if (calm) { cur.i = w.i; cur.p = w.p; cur.lift = 0; return; }
+      if (calm || w.snap) { cur.i = w.i; cur.p = w.p; cur.lift = 0; return; }       // snap: the spin swaps whole bowls in one frame
       const full = cur.p > .03 && cur.p < .995 && cur.lift < 1;
       if (w.i !== cur.i && full) {
         if (w.keep && cur.p >= .2) { cur.lift = Math.min(1, cur.lift + dt * 2.2); if (cur.lift >= 1) { cur.i = w.i; cur.p = .22; cur.lift = 0; } }
@@ -1877,6 +1859,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stage = makeStage((where, x, y) => {
     if (where === 'hero') { heroNext(); hearts(x, y); bump(); }
     else if (where.startsWith('stop')) smooch(+where.slice(4), x, y);
+    else if (where === 'quiz' && got < 0) spin();                                    // before a spin, a tap on the bowl spins too
     else if (where === 'visit') { fav = (fav + 1) % N; hearts(x, y, 8); bump(); }     // on the visit card a tap swaps in the next bowl
     else if (where === 'dock') { if (!openOrder(BOWLS[fav].place)) { hearts(x, y, 8); bump(); } }   // in the corner a tap orders the bowl it is showing
     else { hearts(x, y, 8); bump(); }
