@@ -134,6 +134,7 @@ main{overflow-x:clip}
 /* when the bowl is docked in the corner a small tag says what a tap does there */
 .docktag{--d:clamp(92px,13vw,150px);position:fixed;right:calc(var(--d)*.16);bottom:calc(var(--d)*.74);z-index:17;pointer-events:none;font-size:1.12rem;line-height:1;white-space:nowrap;background:var(--butter);border:3px solid var(--cocoa);border-radius:999px;box-shadow:3px 3px 0 var(--cocoa);padding:.14rem .7rem .22rem;rotate:-5deg;opacity:0;scale:.5;transition:opacity .2s,scale .4s var(--boing)}
 .docked .docktag{opacity:1;scale:1;pointer-events:auto;cursor:pointer}
+.docktag::after{content:"";position:absolute;inset:-.55rem}      /* a bigger target for thumbs than the tag you can see */
 .hero-bowl{position:relative;width:min(100%,33rem);aspect-ratio:1/.84;margin:0 auto}
 .hero-bowl .float{z-index:17}
 /* flat drawing of a bowl, only shown when the browser cannot do 3D */
@@ -1865,7 +1866,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     grip.addEventListener('pointerdown', e => { drag = { x: e.clientX }; moved = 0; wasDrag = false; grip.classList.add('dragging'); grip.setPointerCapture(e.pointerId); });
     grip.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.x = e.clientX; moved += Math.abs(dx); dragRot += dx * .01; vel = dx * .01; });
-    const letGo = () => { if (!drag) return; drag = null; grip.classList.remove('dragging'); wasDrag = moved > 6; setTimeout(() => { wasDrag = false; }, 80); };
+    const letGo = () => { if (!drag) return; drag = null; grip.classList.remove('dragging'); wasDrag = moved > 12; setTimeout(() => { wasDrag = false; }, 80); };
     grip.addEventListener('pointerup', letGo); grip.addEventListener('pointercancel', letGo);
     grip.addEventListener('click', e => {
       if (wasDrag) return;
@@ -1884,6 +1885,16 @@ document.addEventListener('DOMContentLoaded', () => {
     else { hearts(x, y, 8); bump(); }
   });
   $('.docktag').addEventListener('click', () => openOrder(BOWLS[fav].place));          // the "tap to order" tag orders too, whatever sits under it
+  /* a second lock on the same door: if a tap lands where the corner bowl or its tag is drawn but something else on the page
+     receives it (a shake, a button), it is taken away from that thing and opens the order popup instead */
+  document.addEventListener('click', e => {
+    const g = $('#grip'), t = $('.docktag');
+    if (!document.documentElement.classList.contains('docked') || dlg.open || e.target === g || e.target === t) return;
+    const over = (el, pad) => { const r = el.getBoundingClientRect(); return r.width > 0 && e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; };
+    if (!over(g, 0) && !over(t, 8)) return;
+    e.preventDefault(); e.stopPropagation();
+    openOrder(BOWLS[fav].place);
+  }, true);
   /* on the visit card the bowl turns with your pointer anywhere over the card */
   if (stage && !calm) $('#visit-card').addEventListener('pointermove', e => { if (e.pointerType === 'mouse') stage.kick(clamp(e.movementX, -30, 30) * .0009); });
   if (!stage) {
