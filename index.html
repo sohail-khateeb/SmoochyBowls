@@ -262,7 +262,9 @@ main{overflow-x:clip}
 .bits li:nth-child(3n){background:var(--bubble);--r:-1.5deg;translate:0 -.15rem}
 /* the price and the buttons sit right under the bowl, like a price tag under a plate. the price itself opens the order chooser too */
 .buy{grid-area:buy;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem 1.4rem}
-.pay{display:flex;align-items:center;gap:.8rem;--r:0deg;text-decoration:none;border-radius:999px}
+.pay{display:flex;flex-direction:column;align-items:center;gap:0;--r:0deg;text-decoration:none;border-radius:999px}
+/* the lips arrive once the camera has risen to the top view of the finished bowl (data-at .64), with a tag that says what a tap does */
+.paytag{position:relative;z-index:1;font-size:1.3rem;line-height:1;white-space:nowrap;color:var(--cocoa);background:var(--butter);border:3px solid var(--cocoa);border-radius:999px;box-shadow:3px 3px 0 var(--cocoa);padding:.14rem .75rem .24rem;rotate:-5deg;margin-bottom:-.35rem}
 .lips{width:min(12.5rem,14.5vw,24vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
 .pay:hover .lips{rotate:4deg;scale:1.08}
 .pay:active .lips{scale:.94}
@@ -297,7 +299,7 @@ main{overflow-x:clip}
   .bits li:nth-child(2n){translate:0 .2rem}
   .bits li:nth-child(3n){translate:0 -.1rem}
   .buy{gap:.45rem .7rem}
-  .pay{gap:.5rem}
+  .paytag{font-size:1.12rem;padding:.1rem .6rem .2rem;border-width:2.5px}
   .lips{width:min(9rem,16vh)}
   .pay p{font-size:.92rem}
   .stop .actions{gap:.5rem}
@@ -305,7 +307,7 @@ main{overflow-x:clip}
   .stop .note{display:none}
 }
 /* a short phone screen, such as a page opened inside the Instagram app: the stickers already say what is in the bowl, so the sentence goes */
-@media (max-width:900px) and (max-height:740px){.what .desc{display:none}}
+@media (max-width:900px) and (max-height:740px){.what .desc{display:none}.lips{width:min(9rem,13vh)}.paytag{font-size:1rem;padding:.06rem .55rem .14rem;margin-bottom:-.3rem}.buy{margin-top:.35rem}}
 @media (max-width:900px) and (max-height:600px){.nth,.vibe{display:none}}
 /* a very short and wide screen, such as a phone on its side: two columns again, with only the name, the stickers, the price and the buttons */
 @media (max-height:520px) and (min-width:560px){
@@ -964,7 +966,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="spot" aria-hidden="true"><span class="flat"></span></div>
         <div class="buy">
-          <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe. Order ${b.place}">${lipSVG(b.price)}</a>
+          <a class="pay" href="#visit" data-order="${b.place}" data-at=".64" aria-label="₹${b.price} at the cafe. Tap to order ${b.place}"><span class="paytag hand" aria-hidden="true">tap to order</span>${lipSVG(b.price)}</a>
           
         </div>
         <p class="note" data-at=".62" aria-hidden="true">${b.note}${ARROW}</p>
