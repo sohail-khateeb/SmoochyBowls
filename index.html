@@ -263,7 +263,7 @@ main{overflow-x:clip}
 /* the price and the buttons sit right under the bowl, like a price tag under a plate. the price itself opens the order chooser too */
 .buy{grid-area:buy;justify-self:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem 1.4rem}
 .pay{display:flex;align-items:center;gap:.8rem;--r:0deg;text-decoration:none;border-radius:999px}
-.lips{width:min(9.4rem,11vw,19vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
+.lips{width:min(12.5rem,14.5vw,24vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
 .pay:hover .lips{rotate:4deg;scale:1.08}
 .pay:active .lips{scale:.94}
 .lips text{font:800 25px var(--body);fill:#fff;letter-spacing:.3px}      /* the price in plain bold type, white on the red lips: no outline, so every digit reads clean */
@@ -298,7 +298,7 @@ main{overflow-x:clip}
   .bits li:nth-child(3n){translate:0 -.1rem}
   .buy{gap:.45rem .7rem}
   .pay{gap:.5rem}
-  .lips{width:min(6.3rem,12.5vh)}
+  .lips{width:min(9rem,16vh)}
   .pay p{font-size:.92rem}
   .stop .actions{gap:.5rem}
   .stop .btn{padding:.68rem 1.1rem;font-size:1.02rem}
@@ -319,7 +319,7 @@ main{overflow-x:clip}
   .bits,.stop.flip .bits{max-width:none;margin:0;gap:.45rem .5rem;justify-content:flex-start}
   .stop.flip .bits{justify-content:flex-end}
   .bits li{font-size:.84rem;padding:.14rem .6rem;border-width:2.5px}
-  .lips{width:4.6rem}
+  .lips{width:5.6rem}
   .pay p{font-size:.8rem}
   .stop .btn{padding:.55rem .95rem;font-size:.9rem}
 }
@@ -965,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="spot" aria-hidden="true"><span class="flat"></span></div>
         <div class="buy">
           <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe. Order ${b.place}">${lipSVG(b.price)}</a>
-          <div class="actions" data-at=".15"><a class="btn hot" href="#visit" data-order="${b.place}" aria-label="Order ${b.place} now">order now</a></div>
+          
         </div>
         <p class="note" data-at=".62" aria-hidden="true">${b.note}${ARROW}</p>
       </div>
@@ -1026,7 +1026,6 @@ document.addEventListener('DOMContentLoaded', () => {
     mine[n]++; bump();
     hearts(x, y, 10);
     if (stage) stage.kick(.4);
-    nudge($(`#bowl-${n + 1} .btn.hot`));          // a smooch is a like: the order button beside it gives a little wave
   }
 
   /* ---------- shakes: thick smoothies. a slow ribbon pours in, then you sip them down ---------- */
