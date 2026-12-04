@@ -363,22 +363,29 @@ main{overflow-x:clip}
 .quizcard{display:flex;flex-direction:column;align-items:center;text-align:center}
 .quizcard h2{font-size:clamp(2.9rem,6.4vw,5rem);line-height:1.02;rotate:-3deg;margin-bottom:1.1rem}
 .pitch{font-size:clamp(1.55rem,2.4vw,2.05rem);line-height:1.1;color:var(--smooch);rotate:1.5deg;max-width:22ch}
-.spinbox{display:flex;flex-direction:column;align-items:center;margin-top:1.4rem}
-/* the boarding pass from "pick your trip" again. its "to" line is the reel: place names flick past in it while the spin runs */
-.pass{rotate:2deg;text-align:left}
-.pass dl{grid-template-columns:auto;gap:.4rem}
-.pass .reel{display:block;width:6.5em;font-size:1.75rem;color:var(--smooch);overflow:hidden}
-.reel.tick{animation:reeltick .12s ease-out}
-@keyframes reeltick{from{transform:translateY(-30%);opacity:.35}}
-.spinbox .actions{justify-content:center;margin-top:1.6rem}
-.spinbox .btn{--r:-3deg;rotate:var(--r);font-size:1.45rem;padding:1.05rem 2.6rem}
-.spinbox .btn:not(:disabled){animation:wiggle 2.4s ease-in-out 1.5s infinite}
+.spinbox{display:flex;flex-direction:column;align-items:center;margin-top:1.6rem}
+.spinbox .actions{justify-content:center;margin-top:0}
+.spinbox .btn{rotate:-3deg;font-size:1.45rem;padding:1.05rem 2.6rem}
 .spinbox .btn:disabled{opacity:.7;cursor:default}
-.spinbox .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.5rem}
+/* the lucky wheel: a sticker disc with the 8 places round it. it turns in one smooth move, the lips at the top mark where it lands,
+   and the 3D bowl sits in its hub. when the spin has landed the wheel shrinks away and the bowl grows into the space */
+.wheelwrap{position:absolute;inset:0;cursor:pointer;transition:scale .5s var(--boing),opacity .3s}
+.wheelwrap::before{content:"";position:absolute;inset:1.4%;border-radius:50%;background:var(--cocoa);translate:2.2% 2.8%}
+.wheel{position:relative;display:block;width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1)}
+.wheel .rim{fill:var(--cocoa)}
+.wheel path{stroke:var(--cocoa);stroke-width:2.2;stroke-linejoin:round;transition:fill .2s}
+.wheel text{font:700 8.4px var(--display);fill:var(--cocoa);text-anchor:middle;dominant-baseline:central;transition:fill .2s}
+.wheel .hub{fill:var(--milk);stroke:var(--cocoa);stroke-width:2.6}
+.wheel g.win path{fill:var(--smooch)!important}      /* beats the wedge's own colour, which is set on the wedge itself */
+.wheel g.win text{fill:var(--milk)}
+.wheelpin{position:absolute;left:50%;top:-6.5%;width:21%;height:auto;translate:-50% 0;overflow:visible;pointer-events:none}
+.twin.landed .wheelwrap{scale:.25;opacity:0;pointer-events:none}
+.twin .flat{position:absolute;inset:0}
+.twin.landed .q{display:none}
 .status-line{font-size:.92rem;font-weight:700;margin-top:.7rem;min-height:1.3em}
-.twin{position:relative;width:min(100%,24rem);aspect-ratio:1;margin:0 auto}
+.twin{position:relative;width:min(100%,27rem);aspect-ratio:1;margin:0 auto}
 html:not(.no3d) .twin .q{display:none}          /* with the 3D bowl sitting in this box there is no need for the question mark */
-.twin .q{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(8rem,22vw,15rem);animation:floaty 3s ease-in-out infinite}
+.twin .q{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(3rem,9vw,5rem);pointer-events:none}
 /* the answer is laid out like a bowl stop: the place as a big sticker, a handwritten line, the lips price, then the buttons */
 .result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem}
 .result[hidden]{display:none}
@@ -398,8 +405,16 @@ html:not(.no3d) .twin .q{display:none}          /* with the 3D bowl sitting in t
 .quizcard.done h2,.quizcard.done>p,.quizcard.done .spinbox{display:none}
 .twin,.quizcard{scroll-margin-top:5.5rem}
 .result .status-line{margin:0;min-height:0;font-size:.85rem}
-@media (max-width:900px){.quiz.done .twin{width:min(50vw,12rem)}.quiz.done .quiz-grid{gap:1.2rem}}   /* on a phone the bowl shrinks a little so the whole answer, down to "try again", fits one screen */
-@media (max-width:900px){.quiz-grid{grid-template-columns:minmax(0,1fr)}.twin{order:-1;width:min(64vw,17rem)}}
+/* phone: one centred column. heading, the line under it, the wheel, then the button within reach of a thumb */
+@media (max-width:900px){
+  .quiz-grid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:.9rem}
+  .quizcard{display:contents}
+  .quizcard h2{order:-3;margin-bottom:0}
+  .pitch{order:-2}
+  .twin{order:-1;width:min(86vw,21rem,43vh);margin-top:1.2rem}      /* 43vh: on a short screen the wheel gives way so the spin button stays in view */
+  .spinbox{margin-top:.9rem}
+  .quiz.done .twin{width:min(50vw,12rem);margin-top:0}      /* once it has landed the bowl shrinks a little so the whole answer, down to "spin again", fits one screen */
+}
 
 /* story */
 .story{background:var(--butter);border-block:3px solid var(--cocoa);padding:clamp(3.5rem,7vw,6rem) var(--pad);position:relative;overflow:hidden}
@@ -582,17 +597,9 @@ dialog.order[open]{animation:popin .45s var(--boing)}
     <div class="inner quiz-grid">
       <div class="quizcard">
         <h2 class="stk pink">spin the trip</h2>
-        <p class="pitch hand">one spin. 8 places. wherever it lands is your bowl.</p>
+        <p class="pitch hand">one spin. 8 places. wherever the lips land is your bowl.</p>
         <div class="spinbox" id="spinbox">
-          <div class="ticket pass" aria-hidden="true">
-            <dl>
-              <div><dt>from</dt><dd>your seat</dd></div>
-              <div><dt>to</dt><dd class="reel" id="reel">? ? ?</dd></div>
-            </dl>
-            <p class="stub hand">next stop</p>
-          </div>
           <div class="actions"><button class="btn hot" type="button" id="spin-go">spin it ♥</button></div>
-          <p class="tags" aria-hidden="true"><span class="tag pinkie" style="--r:-4deg">8 places</span><span class="tag" style="--r:3deg">1 spin</span><span class="tag" style="--r:-2deg;background:var(--butter)">0 packing</span></p>
         </div>
         <div class="result" id="result" hidden>
           <p class="big" id="r-name" tabindex="-1"></p>
@@ -607,7 +614,14 @@ dialog.order[open]{animation:popin .45s var(--boing)}
           <button class="again" type="button" id="retry">spin again</button>
         </div>
       </div>
-      <div class="twin" id="twin" aria-hidden="true"><span class="q stk pink">?</span></div>
+      <div class="twin" id="twin" aria-hidden="true">
+        <div class="wheelwrap" id="wheelwrap">
+          <svg class="wheel" id="wheel" viewBox="-102 -102 204 204"></svg>
+          <svg class="wheelpin" viewBox="0 0 120 96"><path d="M44 54L76 54L60 93Z" fill="#E8196B" stroke="#3E1F14" stroke-width="5" stroke-linejoin="round"/><path d="M3 30C18 10 40 0 60 13C80 0 102 10 117 30C102 54 80 63 60 63C40 63 18 54 3 30Z" fill="#E8196B" stroke="#3E1F14" stroke-width="5" stroke-linejoin="round"/><path d="M16 30C40 38 80 38 104 30" fill="none" stroke="#3E1F14" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <span class="q stk pink">?</span>
+        <span class="flat" id="twin-flat"></span>
+      </div>
     </div>
   </section>
 
@@ -1096,47 +1110,61 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sips[k] === LEVELS.length - 1) nudge(b.nextElementSibling);   // glass empty: its order button waves
   }));
 
-  /* ---------- spin the trip: one tap. the board and the bowl run through the 8 places, slow down and land on one ---------- */
-  const result = $('#result'), twin = $('#twin'), card = $('.quizcard'), reel = $('#reel'), spinGo = $('#spin-go');
+  /* ---------- spin the trip: a lucky wheel. one tap, it turns, slows, and the lips at the top mark the bowl you got ---------- */
+  const result = $('#result'), twin = $('#twin'), card = $('.quizcard'), spinGo = $('#spin-go');
+  const wheel = $('#wheel'), flatBox = $('#twin-flat');
   const rOrder = $('#r-order');
   const MAPS = 'https://www.google.com/maps/place/Smoochy+Bowls/data=!4m2!3m1!1s0x3bae1584e5551cc9:0xd6cb2031e627d881', INSTA = 'https://www.instagram.com/smoochybowls/';
-  /* got: the bowl the spin landed on, -1 until it has. spinShow: the bowl flashing by while the spin runs, -1 when it is not running */
-  let got = -1, quizT0 = 0, orderT = 0, spinShow = -1, lastGot = -1;
-  const short = place => place.replace(/^The /, '');   // the pass is narrow, so its reel drops the "The"
+  /* got: the bowl the wheel landed on, -1 until it has. spinning: the wheel is turning. rot: how far the wheel has turned in all, in degrees */
+  let got = -1, quizT0 = 0, orderT = 0, spinning = false, lastGot = -1, rot = 0, kickT = 0;
+  const short = place => place.replace(/^The /, '');   // a wedge is narrow, so its label drops the "The"
+  /* the wheel is drawn from the same list as the bowls, so it can never name a place the menu does not have.
+     wedge 0 sits under the lips, the rest follow clockwise */
+  const WSTEP = 360 / N, WEDGE = ['var(--bubble)', 'var(--butter)', 'var(--milk)'];
+  wheel.innerHTML = '<circle r="100" class="rim"/>' + BOWLS.map((b, k) => {
+    const c = -90 + k * WSTEP, a0 = (c - WSTEP / 2) * Math.PI / 180, a1 = (c + WSTEP / 2) * Math.PI / 180, R = 95;
+    const pt = a => `${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)}`;
+    return `<g data-k="${k}"><path d="M0 0L${pt(a0)}A${R} ${R} 0 0 1 ${pt(a1)}Z" style="fill:${WEDGE[k % 3]}"/><text transform="rotate(${c}) translate(68 0)">${short(b.place)}</text></g>`;
+  }).join('') + '<circle r="40" class="hub"/>';
+  if (calm) wheel.style.transition = 'none';
+  /* a whole number from 0 to n-1, from the browser's strong random source where there is one */
+  const dice = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
   function spin() {
-    if (spinShow >= 0) return;                         // already spinning
-    let pick = Math.floor(Math.random() * N);
-    if (pick === lastGot) pick = (pick + 1) % N;       // a second spin never lands on the same place twice in a row
-    if (calm) { land(pick); return; }                  // reduced motion: no flicker, straight to the answer
+    if (spinning || got >= 0) return;                  // already turning, or showing an answer
+    let pick = dice(N);
+    if (pick === lastGot) pick = (pick + 1 + dice(N - 1)) % N;   // a new spin picks at random among the other places, so it never repeats the last one
+    spinning = true;
     spinGo.disabled = true; spinGo.textContent = 'spinning…';
-    if (stage) twin.innerHTML = '<span class="flat"></span>';     // the 3D bowl takes over this box
-    twin.scrollIntoView({ block: 'nearest' });         // on a phone the bowl's box sits above the card: bring it on screen
-    const steps = N + 6;
-    let s = 0, wait = 70;
-    const tick = () => {                               // each tick shows the next place, and each tick is a little slower than the last
-      spinShow = ((pick - (steps - 1 - s)) % N + N) % N;
-      reel.textContent = short(BOWLS[spinShow].place);
-      reel.classList.remove('tick'); void reel.offsetWidth; reel.classList.add('tick');
-      if (stage) stage.kick(.22);
-      if (++s < steps) { wait *= 1.12; setTimeout(tick, wait); }
-      else setTimeout(() => land(pick), 550);
-    };
-    tick();
+    $$('g.win', wheel).forEach(g => g.classList.remove('win'));
+    /* turn far enough that wedge "pick" ends under the lips: a few whole turns, then the angle that brings it to the top,
+       a little off its middle the way a real wheel stops */
+    const off = (dice(2001) / 1000 - 1) * WSTEP * .3;
+    const want = ((-pick * WSTEP + off) % 360 + 360) % 360;
+    rot = Math.ceil(rot / 360) * 360 + (calm ? 0 : (5 + dice(2)) * 360) + want;
+    wheel.style.transform = `rotate(${rot}deg)`;
+    clearInterval(kickT);
+    if (stage && !calm) { let n = 0; kickT = setInterval(() => { stage.kick(.45 * Math.max(0, 1 - n++ / 24)); }, 150); }   // the bowl in the hub whirls along and slows with the wheel
+    /* a timer, not the end of the animation, decides when it has landed: it also fires where animations are switched off or paused */
+    setTimeout(() => {
+      clearInterval(kickT);
+      const g = $(`g[data-k="${pick}"]`, wheel); if (g) g.classList.add('win');
+      setTimeout(() => land(pick), calm ? 0 : 700);
+    }, calm ? 0 : 4250);
   }
   function land(pick) {
-    spinShow = -1; got = lastGot = pick;
+    spinning = false; got = lastGot = pick;
     quizT0 = performance.now();
     spinGo.disabled = false; spinGo.textContent = 'spin it ♥';
     const b = BOWLS[got];
-    reel.textContent = short(b.place); reel.classList.remove('tick');
-    twin.innerHTML = '<span class="flat"></span>';     // the 3D bowl builds itself over this box
-    if (!stage) drawFlat($('.flat', twin), got);
+    twin.classList.add('landed');                      // the wheel shrinks away and the 3D bowl grows into its place and builds itself
+    flatBox.innerHTML = '';
+    if (!stage) drawFlat(flatBox, got);
     $('#r-name').innerHTML = `<small>next stop</small><span class="stk pink">${b.place}</span>`;        // place names come from the page's own list, never from a visitor
     $('#r-why').textContent = b.vibe;
     $('#r-price').innerHTML = `<strong>${b.nick}.</strong> ${b.desc}`;
     $('#r-pay').innerHTML = `${lipSVG(b.price)}<p><b>at the cafe</b><br>₹${b.app} on the apps</p>`;
     result.hidden = false;
-    card.classList.add('done'); $('#quiz').classList.add('done');   // the board folds away, so the bowl, its name and the buttons share one screen
+    card.classList.add('done'); $('#quiz').classList.add('done');   // the heading and the button fold away, so the bowl, its name and the buttons share one screen
     /* the share button opens WhatsApp with the message already written: the bowl, where the cafe is, and its Instagram */
     $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I got ${b.place} at Smoochy Bowls. And I want to explore more and I want you to be my bowl twin in this expedition.\n\nSo let's go to: ${MAPS}\n\nIG: ${INSTA}`);
     /* the order button holds its place as "making your bowl…" and turns into "order now" once the bowl has finished building,
@@ -1157,6 +1185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else { rOrder.setAttribute('aria-disabled', 'true'); rOrder.removeAttribute('aria-label'); }
   }
   spinGo.addEventListener('click', spin);
+  $('#wheelwrap').addEventListener('click', spin);       // a tap on the wheel spins it too
   /* ---------- first wah. then a blurred "mwah." the first tap clears the blur. no sound: every tap pops lips around the word ---------- */
   {
     const wahM = $('#wah-mwah');
@@ -1170,12 +1199,12 @@ document.addEventListener('DOMContentLoaded', () => {
     wahM.addEventListener('click', doMwah);
   }
 
-  $('#retry').addEventListener('click', () => {         // "spin again": back to the board, and off it goes
+  $('#retry').addEventListener('click', () => {         // "spin again": the wheel comes back, and off it goes
     result.hidden = true; card.classList.remove('done'); $('#quiz').classList.remove('done'); got = -1; clearTimeout(orderT);
-    twin.innerHTML = '<span class="q stk pink">?</span>'; reel.textContent = '? ? ?';
-    card.scrollIntoView({ block: 'nearest' });
+    twin.classList.remove('landed'); flatBox.innerHTML = '';
+    twin.scrollIntoView({ block: 'nearest' });
     spinGo.focus({ preventScroll: true });
-    spin();
+    setTimeout(spin, calm ? 0 : 450);                  // a moment for the wheel to grow back before it turns
   });
 
 
@@ -1296,8 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return { key: anchor, r: best.b, fit: .47, fy: .57, i: fav, p: .7, keep: true, e: E0, label: `${BOWLS[fav].place} bowl, a 3D model. Tap for the next bowl, drag to spin` };
     }
     if (anchor === 'quiz') {
-      if (spinShow >= 0) return { key: anchor, r: best.b, fit: .44, fy: .5, i: spinShow, p: .7, snap: true, keep: true, e: E0, label: 'The bowl is spinning through the places' };   // mid-spin: finished bowls flash by
-      if (got < 0) return { key: anchor, r: best.b, fit: .44, fy: .5, i: fav, p: .7, keep: true, e: E0, label: 'Spin the trip. Tap the bowl to spin' };   // before a spin: the bowl waits here
+      if (got < 0) return { key: 'spinhub', r: best.b, fit: .18, fy: .5, i: fav, p: .7, keep: true, e: 32 * DEG, label: 'Spin the trip. Tap the bowl or the wheel to spin' };   // before and during a spin: the bowl sits small in the hub of the wheel
       const q = calm ? .76 : Math.min(.76, (now - quizT0) / 4400 * .76);
       if (q > .5) fav = got;
       return { key: anchor, r: best.b, fit: .44, fy: .5, i: got, p: buildAt(q), keep: false, e: E0 + (E1 - E0) * lookDown(q), label: `Your bowl, ${BOWLS[got].place}. Drag to spin` };
@@ -1869,7 +1897,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stage = makeStage((where, x, y) => {
     if (where === 'hero') { heroNext(); hearts(x, y); bump(); }
     else if (where.startsWith('stop')) smooch(+where.slice(4), x, y);
-    else if (where === 'quiz' && got < 0) spin();                                    // before a spin, a tap on the bowl spins too
+    else if (where === 'spinhub') spin();                                            // in the hub of the wheel, a tap on the bowl spins it
     else if (where === 'visit') { fav = (fav + 1) % N; hearts(x, y, 8); bump(); }     // on the visit card a tap swaps in the next bowl
     else if (where === 'dock') { if (!openOrder(BOWLS[fav].place)) { hearts(x, y, 8); bump(); } }   // in the corner a tap orders the bowl it is showing
     else { hearts(x, y, 8); bump(); }
