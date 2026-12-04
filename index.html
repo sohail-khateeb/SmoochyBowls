@@ -94,8 +94,6 @@ a.live:hover u{color:var(--smooch)}
 .top nav a.go:hover{background:var(--cocoa)}
 .top nav a:active{scale:.95}
 /* the smooch count is a score, not a button, so it has no pill of its own */
-.count{display:inline-flex;align-items:center;gap:.3rem;font-weight:800;font-size:.95rem;padding:.42rem .55rem .42rem .8rem;color:var(--deep);white-space:nowrap}
-.count.bump{animation:bump .4s var(--boing)}
 @keyframes bump{40%{transform:scale(1.35) rotate(-8deg)}}
 .logo{display:block;padding:.15rem .7rem;margin-left:-.7rem;cursor:pointer;border:3px solid transparent;border-radius:999px}
 .scrolled .logo{background:var(--bubble);border-color:var(--cocoa);box-shadow:3px 3px 0 var(--cocoa)}   /* a pink backing once the page scrolls, so the logo never sits straight on top of passing text */
@@ -268,7 +266,7 @@ main{overflow-x:clip}
 .lips{width:min(9.4rem,11vw,19vh);height:auto;flex:none;overflow:visible;rotate:-7deg;transition:rotate .25s var(--boing),scale .25s var(--boing)}
 .pay:hover .lips{rotate:4deg;scale:1.08}
 .pay:active .lips{scale:.94}
-.lips text{font:700 25px var(--display);fill:var(--milk);paint-order:stroke;stroke:var(--cocoa);stroke-width:3.5px}
+.lips text{font:800 25px var(--body);fill:#fff;letter-spacing:.3px}      /* the price in plain bold type, white on the red lips: no outline, so every digit reads clean */
 .pay p{font-weight:700;font-size:1.02rem;line-height:1.25;text-align:left}
 .pay p b{font-weight:800;font-size:1.18em}          /* the cafe price is the one to notice, the app price sits under it */
 .stop .actions{margin-top:0;gap:.7rem}
@@ -371,7 +369,7 @@ main{overflow-x:clip}
    and the 3D bowl sits in its hub. when the spin has landed the wheel shrinks away and the bowl grows into the space */
 .wheelwrap{position:absolute;inset:0;cursor:pointer;transition:scale .5s var(--boing),opacity .3s}
 .wheelwrap::before{content:"";position:absolute;inset:1.4%;border-radius:50%;background:var(--cocoa);translate:2.2% 2.8%}
-.wheel{position:relative;display:block;width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1)}
+.wheel{position:relative;display:block;width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1);will-change:transform;backface-visibility:hidden}
 .wheel .rim{fill:var(--cocoa)}
 .wheel path{stroke:var(--cocoa);stroke-width:2.2;stroke-linejoin:round;transition:fill .2s}
 .wheel text{font:700 8.4px var(--display);fill:var(--cocoa);text-anchor:middle;dominant-baseline:central;transition:fill .2s}
@@ -524,7 +522,6 @@ dialog.order[open]{animation:popin .45s var(--boing)}
     <a href="#shakes">shakes</a>
     <a href="#quiz">spin</a>
     <a href="#menu">menu</a>
-    <span class="count" id="count" title="Smooches you have left on this page">♥ <span id="count-n">0</span></span>
     <a class="go" href="#visit" data-order>order now</a>
   </nav>
 </header>
@@ -820,13 +817,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const piece = (type, r) => `<svg viewBox="-26 -26 52 52" aria-hidden="true">${T[type].d(r)}</svg>`;
 
-  /* ---------- smooches: kiss marks, hearts, counter ---------- */
-  let smooches = 0;
-  const countEl = $('#count'), countN = $('#count-n');
-  function bump(n = 1) {
-    smooches += n; countN.textContent = smooches;
-    countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
-  }
+  /* ---------- smooches: kiss marks and hearts. the counter in the top bar is gone, so bump() has nothing left to show ---------- */
+  function bump() {}
   function kiss(x, y) {
     const k = document.createElement('span');
     k.className = 'kissmark';
@@ -972,8 +964,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="spot" aria-hidden="true"><span class="flat"></span></div>
         <div class="buy">
-          <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe, ₹${b.app} on the apps. Order ${b.place}">${lipSVG(b.price)}<p><b>at the cafe</b><br>₹${b.app} on the apps</p></a>
-          <div class="actions" data-at=".15"><button class="btn light" type="button" data-smooch="${n}">smooch it ♥</button><a class="btn hot" href="#visit" data-order="${b.place}" aria-label="Order ${b.place} now">order now</a></div>
+          <a class="pay" href="#visit" data-order="${b.place}" data-at=".12" aria-label="₹${b.price} at the cafe. Order ${b.place}">${lipSVG(b.price)}</a>
+          <div class="actions" data-at=".15"><a class="btn hot" href="#visit" data-order="${b.place}" aria-label="Order ${b.place} now">order now</a></div>
         </div>
         <p class="note" data-at=".62" aria-hidden="true">${b.note}${ARROW}</p>
       </div>
@@ -1032,17 +1024,10 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('hashchange', hashBowl);
   function smooch(n, x, y) {
     mine[n]++; bump();
-    $(`[data-smooch="${n}"]`).textContent = `smooched ♥ ${mine[n]}`;
     hearts(x, y, 10);
     if (stage) stage.kick(.4);
     nudge($(`#bowl-${n + 1} .btn.hot`));          // a smooch is a like: the order button beside it gives a little wave
   }
-  stopsEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-smooch]');
-    if (!b) return;
-    const n = +b.dataset.smooch, r = stage ? stopSpot(n) : b.getBoundingClientRect();
-    smooch(n, r.left + r.width / 2, r.top + r.height / 2);
-  });
 
   /* ---------- shakes: thick smoothies. a slow ribbon pours in, then you sip them down ---------- */
   const SHAKES = [
@@ -1116,15 +1101,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const rOrder = $('#r-order');
   const MAPS = 'https://www.google.com/maps/place/Smoochy+Bowls/data=!4m2!3m1!1s0x3bae1584e5551cc9:0xd6cb2031e627d881', INSTA = 'https://www.instagram.com/smoochybowls/';
   /* got: the bowl the wheel landed on, -1 until it has. spinning: the wheel is turning. rot: how far the wheel has turned in all, in degrees */
-  let got = -1, quizT0 = 0, orderT = 0, spinning = false, lastGot = -1, rot = 0, kickT = 0;
+  let got = -1, quizT0 = 0, orderT = 0, spinning = false, lastGot = -1, rot = 0;
   const short = place => place.replace(/^The /, '');   // a wedge is narrow, so its label drops the "The"
   /* the wheel is drawn from the same list as the bowls, so it can never name a place the menu does not have.
      wedge 0 sits under the lips, the rest follow clockwise */
-  const WSTEP = 360 / N, WEDGE = ['var(--bubble)', 'var(--butter)', 'var(--milk)'];
+  const WSTEP = 360 / N, WEDGE = ['var(--bubble)', 'var(--milk)'];          // pink and white only, turn about
   wheel.innerHTML = '<circle r="100" class="rim"/>' + BOWLS.map((b, k) => {
     const c = -90 + k * WSTEP, a0 = (c - WSTEP / 2) * Math.PI / 180, a1 = (c + WSTEP / 2) * Math.PI / 180, R = 95;
     const pt = a => `${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)}`;
-    return `<g data-k="${k}"><path d="M0 0L${pt(a0)}A${R} ${R} 0 0 1 ${pt(a1)}Z" style="fill:${WEDGE[k % 3]}"/><text transform="rotate(${c}) translate(68 0)">${short(b.place)}</text></g>`;
+    return `<g data-k="${k}"><path d="M0 0L${pt(a0)}A${R} ${R} 0 0 1 ${pt(a1)}Z" style="fill:${WEDGE[k % 2]}"/><text transform="rotate(${c}) translate(68 0)">${short(b.place)}</text></g>`;
   }).join('') + '<circle r="40" class="hub"/>';
   if (calm) wheel.style.transition = 'none';
   /* a whole number from 0 to n-1, from the browser's strong random source where there is one */
@@ -1142,11 +1127,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const want = ((-pick * WSTEP + off) % 360 + 360) % 360;
     rot = Math.ceil(rot / 360) * 360 + (calm ? 0 : (5 + dice(2)) * 360) + want;
     wheel.style.transform = `rotate(${rot}deg)`;
-    clearInterval(kickT);
-    if (stage && !calm) { let n = 0; kickT = setInterval(() => { stage.kick(.45 * Math.max(0, 1 - n++ / 24)); }, 150); }   // the bowl in the hub whirls along and slows with the wheel
+    if (stage && !calm) stage.whirl(4250);             // the bowl in the hub whirls along and slows with the wheel, in one smooth move
     /* a timer, not the end of the animation, decides when it has landed: it also fires where animations are switched off or paused */
     setTimeout(() => {
-      clearInterval(kickT);
       const g = $(`g[data-k="${pick}"]`, wheel); if (g) g.classList.add('win');
       setTimeout(() => land(pick), calm ? 0 : 700);
     }, calm ? 0 : 4250);
@@ -1162,7 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#r-name').innerHTML = `<small>next stop</small><span class="stk pink">${b.place}</span>`;        // place names come from the page's own list, never from a visitor
     $('#r-why').textContent = b.vibe;
     $('#r-price').innerHTML = `<strong>${b.nick}.</strong> ${b.desc}`;
-    $('#r-pay').innerHTML = `${lipSVG(b.price)}<p><b>at the cafe</b><br>₹${b.app} on the apps</p>`;
+    $('#r-pay').innerHTML = lipSVG(b.price);
     result.hidden = false;
     card.classList.add('done'); $('#quiz').classList.add('done');   // the heading and the button fold away, so the bowl, its name and the buttons share one screen
     /* the share button opens WhatsApp with the message already written: the bowl, where the cafe is, and its Instagram */
@@ -1344,7 +1327,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return null; }
     const FOV = 30, D = 8, TAN = Math.tan(FOV * Math.PI / 360), RB = 1.63;         // lens, camera distance, bowl radius
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    /* how sharp the 3D is drawn. a touch device starts a step lower, and tick() lowers it further if the frames come slowly:
+       a slightly softer bowl that moves smoothly beats a crisp one that stutters */
+    const DPR = devicePixelRatio || 1, touchy = matchMedia('(pointer:coarse)').matches;
+    let sharp = Math.min(DPR, touchy ? 1.5 : 2), frames = 0, slowFor = 0, pace = 16;
+    const SOFTEST = DPR >= 2 ? 1.25 : 1;
+    renderer.setPixelRatio(sharp);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.LinearToneMapping; renderer.toneMappingExposure = .95;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1366,7 +1354,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     scene.add(new THREE.HemisphereLight(0xfff2f6, 0x6b3442, .22));
     const sun = new THREE.DirectionalLight(0xfff1e6, 3); sun.position.set(3.2, 7.5, 4.2); sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4; sun.shadow.camera.near = 1; sun.shadow.camera.far = 20; sun.shadow.bias = -.0005; sun.shadow.normalBias = .008; sun.shadow.radius = 7;
+    sun.shadow.mapSize.set(touchy ? 1024 : 2048, touchy ? 1024 : 2048); sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -4; sun.shadow.camera.near = 1; sun.shadow.camera.far = 20; sun.shadow.bias = -.0005; sun.shadow.normalBias = .008; sun.shadow.radius = 7;
     scene.add(sun); scene.add(sun.target);
     const rimL = new THREE.DirectionalLight(0xff9cc0, .9); rimL.position.set(-5, 3, -4); scene.add(rimL);
 
@@ -1832,8 +1820,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function tick(now) {
       requestAnimationFrame(tick);
-      const dt = Math.min((now - last) / 1000, .05); last = now;
+      const gap = now - last, dt = Math.min(gap / 1000, .05); last = now;
       resize();
+      /* watch the pace once the first frames (which build textures) are over. about 45 slow frames in a row lower the sharpness one step.
+         it never goes back up, so it cannot flip back and forth. gaps over 200 ms are a hidden tab, not a slow device */
+      if (++frames > 90 && gap < 200) {
+        pace += (gap - pace) * .1;
+        if (pace > 21 && sharp > SOFTEST) { if (++slowFor > 45) { sharp = Math.max(SOFTEST, sharp - .25); renderer.setPixelRatio(sharp); renderer.setSize(W, H, false); slowFor = 0; pace = 16; } }
+        else slowFor = 0;
+      }
       const d = W && H ? direct(now, dt) : null;
       if (!d) { if (!blank) { renderer.clear(); blank = true; grip.hidden = true; } return; }
       blank = false;
@@ -1867,6 +1862,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       applyBowl(cur.i, cur.p, cur.lift, now, k);
       if (!drag) { vel *= Math.pow(.05, dt); dragRot += vel * dt * 30; }
+      if (whirl) { const u = (now - whirl.t0) / whirl.ms; if (u >= 1) whirl = null; else if (u > 0) dragRot += 15 * (1 - u) * (1 - u) * dt; }   // the wheel's spin: fast, then easing to a stop with the wheel
       if (!calm) idle += dt * .1;
       turn += (scrollY - lastY) * .0034; lastY = scrollY;                               // scrolling turns the bowl
       spinner.rotation.y = turn + idle + dragRot;
@@ -1891,7 +1887,8 @@ document.addEventListener('DOMContentLoaded', () => {
       onTap(on, e.clientX || pos.x, e.clientY || pos.y);
     });
     requestAnimationFrame(tick);
-    return { kick(v) { vel += v; } };
+    let whirl = null;
+    return { kick(v) { vel += v; }, whirl(ms) { whirl = { t0: performance.now(), ms }; } };
   }
 
   const stage = makeStage((where, x, y) => {
