@@ -397,8 +397,6 @@ html:not(.no3d) .twin .q{display:none}          /* with the 3D bowl sitting in t
 #r-pay{justify-content:center}
 .result .actions{justify-content:center;margin-top:.4rem;gap:.7rem}
 .btn[hidden]{display:none}
-#r-order:not(.soon){animation:popin .5s var(--boing)}
-#r-order.soon{pointer-events:none;background:none;color:var(--cocoa);border-style:dashed;box-shadow:none;opacity:.75}
 .again{display:block;margin:.35rem auto 0;padding:.7rem 1rem;background:none;border:0;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 .result .again:hover{color:var(--smooch)}
 /* once the spin has landed the board folds away, so the bowl, its name and the buttons share one screen */
@@ -604,9 +602,8 @@ dialog.order[open]{animation:popin .45s var(--boing)}
           <p class="big" id="r-name" tabindex="-1"></p>
           <p id="r-why"></p>
           <p id="r-price"></p>
-          <div class="pay" id="r-pay"></div>
+          <a class="pay" id="r-pay" href="#visit" data-order></a>
           <div class="actions">
-            <a class="btn hot" href="#visit" data-order id="r-order">order now</a>
             <a class="btn light" id="share" href="https://wa.me/" target="_blank" rel="noopener">share it with your bowl twin</a>
           </div>
           <p class="status-line">Opens WhatsApp with the message ready.</p>
@@ -629,9 +626,6 @@ dialog.order[open]{animation:popin .45s var(--boing)}
   <section class="story" id="story">
     <div class="inner reveal">
       <h2 class="sum stk"><span class="pop" style="--i:0">first</span> <span class="pop" style="--i:2">wah.</span> <span class="pop" style="--i:5">then</span> <button class="res mwah veil" type="button" id="wah-mwah" aria-label="A blurred word. Tap to reveal it">mwah.<svg viewBox="0 0 120 64" aria-hidden="true"><path d="M3 30C18 10 40 0 60 13C80 0 102 10 117 30C102 54 80 63 60 63C40 63 18 54 3 30Z" fill="#E8196B" stroke="#3E1F14" stroke-width="5" stroke-linejoin="round"/><path d="M16 30C40 38 80 38 104 30" fill="none" stroke="#3E1F14" stroke-width="4" stroke-linecap="round"/></svg></button></h2>
-      <div class="actions pop" style="--i:10">
-        <a class="btn hot" href="#visit" data-order>order now</a>
-      </div>
     </div>
   </section>
 
@@ -1100,10 +1094,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- spin the trip: a lucky wheel. one tap, it turns, slows, and the lips at the top mark the bowl you got ---------- */
   const result = $('#result'), twin = $('#twin'), card = $('.quizcard'), spinGo = $('#spin-go');
   const wheel = $('#wheel'), flatBox = $('#twin-flat');
-  const rOrder = $('#r-order');
   const MAPS = 'https://www.google.com/maps/place/Smoochy+Bowls/data=!4m2!3m1!1s0x3bae1584e5551cc9:0xd6cb2031e627d881', INSTA = 'https://www.instagram.com/smoochybowls/';
   /* got: the bowl the wheel landed on, -1 until it has. spinning: the wheel is turning. rot: how far the wheel has turned in all, in degrees */
-  let got = -1, quizT0 = 0, orderT = 0, spinning = false, lastGot = -1, rot = 0;
+  let got = -1, quizT0 = 0, spinning = false, lastGot = -1, rot = 0;
   const short = place => place.replace(/^The /, '');   // a wedge is narrow, so its label drops the "The"
   /* the wheel is drawn from the same list as the bowls, so it can never name a place the menu does not have.
      wedge 0 sits under the lips, the rest follow clockwise */
@@ -1147,27 +1140,16 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#r-name').innerHTML = `<small>next stop</small><span class="stk pink">${b.place}</span>`;        // place names come from the page's own list, never from a visitor
     $('#r-why').textContent = b.vibe;
     $('#r-price').innerHTML = `<strong>${b.nick}.</strong> ${b.desc}`;
-    $('#r-pay').innerHTML = lipSVG(b.price);
+    const rPay = $('#r-pay');                          // the lips are the order button here too, as under each bowl
+    rPay.innerHTML = lipSVG(b.price, 'lip-arc-spin'); rPay.dataset.order = b.place; rPay.setAttribute('aria-label', `₹${b.price} at the cafe. Tap to order ${b.place}`);
     result.hidden = false;
     card.classList.add('done'); $('#quiz').classList.add('done');   // the heading and the button fold away, so the bowl, its name and the buttons share one screen
     /* the share button opens WhatsApp with the message already written: the bowl, where the cafe is, and its Instagram */
     $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I got ${b.place} at Smoochy Bowls. And I want to explore more and I want you to be my bowl twin in this expedition.\n\nSo let's go to: ${MAPS}\n\nIG: ${INSTA}`);
-    /* the order button holds its place as "making your bowl…" and turns into "order now" once the bowl has finished building,
-       so nothing jumps under a thumb that is on its way to another button */
-    rOrder.dataset.order = b.place;
-    orderReady(false);
-    clearTimeout(orderT);
-    orderT = setTimeout(() => orderReady(true), stage && !calm ? 4500 : 0);
     twin.scrollIntoView({ block: 'nearest' });
     $('#r-name').focus({ preventScroll: true });
     setTimeout(() => { const r = twin.getBoundingClientRect(); hearts(r.left + r.width / 2, r.top + r.height / 2, 14); }, calm ? 0 : 450);
     bump();
-  }
-  function orderReady(yes) {
-    rOrder.classList.toggle('soon', !yes);
-    rOrder.textContent = yes ? 'order now' : 'making your bowl…';
-    if (yes) { rOrder.removeAttribute('aria-disabled'); rOrder.setAttribute('aria-label', `Order ${rOrder.dataset.order} now`); }
-    else { rOrder.setAttribute('aria-disabled', 'true'); rOrder.removeAttribute('aria-label'); }
   }
   spinGo.addEventListener('click', spin);
   $('#wheelwrap').addEventListener('click', spin);       // a tap on the wheel spins it too
@@ -1185,7 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   $('#retry').addEventListener('click', () => {         // "spin again": the wheel comes back, and off it goes
-    result.hidden = true; card.classList.remove('done'); $('#quiz').classList.remove('done'); got = -1; clearTimeout(orderT);
+    result.hidden = true; card.classList.remove('done'); $('#quiz').classList.remove('done'); got = -1;
     twin.classList.remove('landed'); flatBox.innerHTML = '';
     twin.scrollIntoView({ block: 'nearest' });
     spinGo.focus({ preventScroll: true });
@@ -1255,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const a = e.target.closest('[data-order]');
     if (!a || !dlg.showModal) return;    // very old browser: the link just goes to the visit section, which has both
     e.preventDefault();
-    if (a.getAttribute('aria-disabled') === 'true') return;       // the spin's order button while its bowl is still building
+    if (a.getAttribute('aria-disabled') === 'true') return;       // a link that is switched off for the moment
     let what = a.dataset.order;
     if (!what && a.classList.contains('go')) {                   // the menu bar's button orders whatever is on screen
       const g = trip(), r = result.getBoundingClientRect();
