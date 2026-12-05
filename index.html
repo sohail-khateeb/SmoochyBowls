@@ -7,7 +7,7 @@
 <meta name="description" content="Concept website for Smoochy Bowls, a smoothie bowl cafe in Jayanagar, Bengaluru. Made by a LIT School student team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Gabarito:wght@400;500;600;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Gabarito:wght@400;500;600;700;800&family=Gochi+Hand&family=Outfit:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{
   --lip:#FFCFDD;
@@ -374,7 +374,7 @@ main{overflow-x:clip}
 .wheel{position:relative;display:block;width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.72,.1,1);will-change:transform;backface-visibility:hidden}
 .wheel .rim{fill:var(--cocoa)}
 .wheel path{stroke:var(--cocoa);stroke-width:2.2;stroke-linejoin:round;transition:fill .2s}
-.wheel text{font:700 8.4px var(--display);fill:var(--cocoa);text-anchor:middle;dominant-baseline:central;transition:fill .2s}
+.wheel text{font:800 8.5px 'Outfit',var(--body);fill:var(--cocoa);text-anchor:middle;dominant-baseline:central;transition:fill .2s}
 .wheel .hub{fill:var(--milk);stroke:var(--cocoa);stroke-width:2.6}
 .wheel g.win path{fill:var(--smooch)!important}      /* beats the wedge's own colour, which is set on the wedge itself */
 .wheel g.win text{fill:var(--milk)}
@@ -1101,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   wheel.innerHTML = '<circle r="100" class="rim"/>' + BOWLS.map((b, k) => {
     const c = -90 + k * WSTEP, a0 = (c - WSTEP / 2) * Math.PI / 180, a1 = (c + WSTEP / 2) * Math.PI / 180, R = 95;
     const pt = a => `${(R * Math.cos(a)).toFixed(2)} ${(R * Math.sin(a)).toFixed(2)}`;
-    return `<g data-k="${k}"><path d="M0 0L${pt(a0)}A${R} ${R} 0 0 1 ${pt(a1)}Z" style="fill:${WEDGE[k % 2]}"/><text transform="rotate(${c}) translate(68 0)">${short(b.place)}</text></g>`;
+    return `<g data-k="${k}"><path d="M0 0L${pt(a0)}A${R} ${R} 0 0 1 ${pt(a1)}Z" style="fill:${WEDGE[k % 2]}"/><text transform="rotate(${c}) translate(67.5 0)">${short(b.place)}</text></g>`;
   }).join('') + '<circle r="40" class="hub"/>';
   if (calm) wheel.style.transition = 'none';
   /* a whole number from 0 to n-1, from the browser's strong random source where there is one */
@@ -1142,7 +1142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     result.hidden = false;
     card.classList.add('done'); $('#quiz').classList.add('done');   // the heading and the button fold away, so the bowl, its name and the buttons share one screen
     /* the share button opens WhatsApp with the message already written: the bowl, where the cafe is, and its Instagram */
-    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I got ${b.place} at Smoochy Bowls. And I want to explore more and I want you to be my bowl twin in this expedition.\n\nSo let's go to: ${MAPS}\n\nIG: ${INSTA}`);
+    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I got ${b.place} at Smoochy Bowls. I want to explore more, and I want you to be my bowl twin on this expedition!\n\nSo let's go to: ${MAPS}\n\nIG: ${INSTA}`);
     twin.scrollIntoView({ block: 'nearest' });
     $('#r-name').focus({ preventScroll: true });
     setTimeout(() => { const r = twin.getBoundingClientRect(); hearts(r.left + r.width / 2, r.top + r.height / 2, 14); }, calm ? 0 : 450);

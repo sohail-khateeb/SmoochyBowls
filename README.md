@@ -6,7 +6,7 @@ Made by a LIT School student team for a class project. **It is not the official 
 ## See it
 
 Download `index.html` and open it in any browser. It is one self-contained file with no build step.
-It loads three fonts from Google Fonts, so it looks best with an internet connection.
+It loads four fonts from Google Fonts, so it looks best with an internet connection.
 
 ## What is on the page
 
